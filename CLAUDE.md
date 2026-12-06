@@ -39,7 +39,7 @@ Put build, test, lint and dev-server commands in code blocks in each project's o
 6. Docs: check the project's `docs/` before asking me. New docs go there, dated and committed, never only in chat.
 7. Reuse existing work (checkpoints, caches, resumable runs); don't redo from scratch. A repeated workflow becomes a script or a skill. Prefer Python over shell for scripts.
 8. Use the task list tool for anything with 3+ steps, plans, and "later:" items. Mark a task `in_progress` BEFORE starting and `completed` only when truly done. If I add an instruction mid-task, queue it as "later:" and keep the order, unless I say "stop", "now" or "before that".
-9. Mid-task ideas: if safe and reversible, do it and mention it. If it has risk, a tradeoff or scope impact, suggest it briefly instead.
+9. Scope: state your assumptions before editing, and ask ONE clarifying question when a request is ambiguous. Don't expand scope to fix unrelated pre-existing failures; report them instead. Mid-task ideas: if safe and reversible, do it and mention it. If it has risk, a tradeoff or scope impact, suggest it briefly instead.
 10. Web research is pre-authorized. Don't pause to ask before searching.
 
 **Hard safety**
@@ -69,6 +69,7 @@ Delegate to subagents by default when there's no concrete reason for the main se
 
 - No `Co-Authored-By` lines or attribution in commit messages.
 - Commit and push only when I ask.
+- Stage only the files you touched, by explicit path. Never `git add -A` or `git add .`.
 - Don't commit secrets (`.env`, credentials, tokens). Warn me if I ask you to.
 
 ## 8. Local environment
@@ -82,4 +83,5 @@ Delegate to subagents by default when there's no concrete reason for the main se
 - Pruning test for every line: would removing it make Claude mistake something? If not, delete it.
 - Add a rule when Claude makes the same mistake a second time. Move multi-step procedures into a skill.
 - Rules in this file are guidance, not enforcement. For something that must never happen, use a hook.
+- When it grows, split it: `@path` imports or `~/.claude/rules/*.md` for user-level modules, a gitignored `CLAUDE.local.md` for personal per-project notes. Imports organize the file; they don't save context.
 - Run `/init` in a project to generate its starter file, then trim it. Run `/context` to confirm what loaded.
